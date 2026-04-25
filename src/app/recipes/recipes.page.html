@@ -1,0 +1,19 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Recipes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list>
+    <ion-item *ngFor="let recipe of recipes">
+      <ion-avatar slot="start">
+        <img [src]="recipe.imageUrl" alt="{{ recipe.title }}" />
+      </ion-avatar>
+      <ion-label>
+        <h2>{{ recipe.title }}</h2>
+        <p>{{ recipe.ingredients }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>
