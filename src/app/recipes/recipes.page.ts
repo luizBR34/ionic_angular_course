@@ -12,22 +12,13 @@ import {
 import { Recipe } from './recipe.model';
 import { CommonModule } from '@angular/common';
 import { RecipesService } from './recipes.service';
+import { AppRoutingModule } from '../app-routing.module';
 
 @Component({
   selector: 'app-recipes',
   templateUrl: './recipes.page.html',
   styleUrls: ['./recipes.page.scss'],
-  imports: [
-    IonHeader,
-    IonTitle,
-    IonToolbar,
-    IonContent,
-    IonItem,
-    IonAvatar,
-    IonList,
-    IonLabel,
-    CommonModule,
-  ],
+  standalone: false,
 })
 export class RecipesPage implements OnInit {
   recipes: Recipe[] = [];
