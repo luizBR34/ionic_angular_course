@@ -6,17 +6,9 @@
 
 <ion-content>
   <ion-list>
-    <ion-item
+    <app-recipe-item
       *ngFor="let recipe of recipes"
-      [routerLink]="['/recipes', recipe.id]"
-    >
-      <ion-avatar slot="start">
-        <img [src]="recipe.imageUrl" alt="{{ recipe.title }}" />
-      </ion-avatar>
-      <ion-label>
-        <h2>{{ recipe.title }}</h2>
-        <p>{{ recipe.ingredients }}</p>
-      </ion-label>
-    </ion-item>
+      [recipeItem]="recipe"
+    ></app-recipe-item>
   </ion-list>
 </ion-content>

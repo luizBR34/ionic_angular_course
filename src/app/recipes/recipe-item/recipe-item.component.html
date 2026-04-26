@@ -1,0 +1,9 @@
+<ion-item [routerLink]="['/recipes', recipeItem?.id]">
+  <ion-avatar slot="start">
+    <img [src]="recipeItem?.imageUrl" alt="{{ recipeItem?.title }}" />
+  </ion-avatar>
+  <ion-label>
+    <h2>{{ recipeItem?.title }}</h2>
+    <p>{{ recipeItem?.ingredients }}</p>
+  </ion-label>
+</ion-item>
