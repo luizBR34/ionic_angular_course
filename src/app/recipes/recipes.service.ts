@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
 import { Recipe } from './recipe.model';
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class RecipesService {
-
-  private recipes: Recipe[] = [
+  private recipes = new BehaviorSubject<Recipe[]>([
     {
       id: 'r1',
       title: 'Spaghetti Carbonara',
@@ -21,20 +21,24 @@ export class RecipesService {
         'https://feastwithsafiya.com/wp-content/uploads/2022/03/chicken-curry-recipe.jpg',
       ingredients: ['Chicken', 'Curry Powder', 'Coconut Milk', 'Onions'],
     },
-  ];
+  ]);
 
   get allRecipes() {
-    return [...this.recipes];
+    return this.recipes.asObservable();
   }
 
   getRecipe(recipeId: string): Recipe {
-    const recipe = this.recipes.find((recipe) => recipe.id === recipeId);
-  
+    const recipe = this.recipes.value.find((recipe) => recipe.id === recipeId);
+
     if (!recipe) {
       throw new Error('Recipe not found');
     }
-  
+
     return { ...recipe };
   }
-  
+
+  deleteRecipe(recipeId: string) {
+    const updated = this.recipes.value.filter((recipe) => recipe.id !== recipeId);
+    this.recipes.next(updated);
+  }
 }

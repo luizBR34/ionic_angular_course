@@ -26,6 +26,8 @@ export class RecipesPage implements OnInit {
   constructor(private recipesService: RecipesService) {}
 
   ngOnInit() {
-    this.recipes = this.recipesService.allRecipes;
+    this.recipesService.allRecipes.subscribe((recipes) => {
+      this.recipes = recipes;
+    });
   }
 }
